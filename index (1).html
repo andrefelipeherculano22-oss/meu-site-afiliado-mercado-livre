@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Achadinhos do André — curadoria de ofertas do Mercado Livre</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+
+  :root{
+    --ink:#14171F;
+    --ink-soft:#20242F;
+    --paper:#F7F5EF;
+    --paper-dim:#EDE9DD;
+    --yellow:#FFD23F;
+    --teal:#0B5952;
+    --coral:#FF6B4A;
+    --line: rgba(20,23,31,0.14);
+    --line-paper: rgba(247,245,239,0.16);
+    --radius: 2px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-size:16px;
+    line-height:1.5;
+  }
+  h1,h2,h3{
+    font-family:'Archivo Black', sans-serif;
+    text-transform:uppercase;
+    line-height:1.05;
+    margin:0;
+  }
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+  .skip-link{position:absolute; left:-999px; top:0; background:var(--yellow); color:var(--ink); padding:10px 16px; z-index:100;}
+  .skip-link:focus{left:16px; top:16px;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--ink); color:var(--paper);
+    border-bottom:3px solid var(--yellow);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px; gap:16px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Archivo Black', sans-serif; font-size:20px; letter-spacing:0.5px;
+  }
+  .brand .dot{width:12px; height:12px; background:var(--yellow); border-radius:50%; flex:none;}
+  nav.links{display:flex; gap:28px; font-weight:600; font-size:14px; text-transform:uppercase; letter-spacing:0.5px;}
+  nav.links a{text-decoration:none; opacity:0.85; border-bottom:2px solid transparent; padding-bottom:4px;}
+  nav.links a:hover, nav.links a:focus-visible{opacity:1; border-color:var(--yellow);}
+  .nav-toggle{display:none; background:none; border:none; color:var(--paper); font-size:26px; cursor:pointer;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--ink); color:var(--paper);
+    padding:72px 0 96px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:center;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--yellow); color:var(--ink);
+    font-family:'JetBrains Mono', monospace; font-weight:700; font-size:12px;
+    padding:6px 12px; letter-spacing:0.06em; text-transform:uppercase;
+    margin-bottom:20px;
+  }
+  .hero h1{font-size:clamp(2.4rem, 5vw, 4rem); margin-bottom:22px;}
+  .hero h1 span{color:var(--yellow);}
+  .hero p.lede{font-size:1.15rem; max-width:46ch; opacity:0.85; margin-bottom:32px;}
+  .hero-cta{display:flex; gap:16px; flex-wrap:wrap;}
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-weight:700; font-size:14px; text-transform:uppercase; letter-spacing:0.04em;
+    padding:15px 26px; border-radius:var(--radius); text-decoration:none;
+    border:2px solid transparent; cursor:pointer;
+    transition:transform .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--yellow); color:var(--ink);}
+  .btn-ghost{border-color:var(--line-paper); color:var(--paper);}
+  .btn-ghost:hover{border-color:var(--yellow);}
+
+  /* price ticket signature element */
+  .ticket{
+    position:relative;
+    background:var(--paper); color:var(--ink);
+    padding:28px 24px 24px;
+    transform:rotate(-3deg);
+    box-shadow:0 18px 40px rgba(0,0,0,0.35);
+  }
+  .ticket::before, .ticket::after{
+    content:""; position:absolute; width:22px; height:22px; background:var(--ink);
+    border-radius:50%; top:50%; transform:translateY(-50%);
+  }
+  .ticket::before{left:-11px;}
+  .ticket::after{right:-11px;}
+  .ticket .hole{
+    position:absolute; top:16px; left:16px; width:14px; height:14px;
+    border-radius:50%; background:var(--ink);
+    box-shadow: inset 0 0 0 3px var(--paper);
+  }
+  .ticket .tk-label{font-family:'JetBrains Mono',monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.08em; opacity:0.6; margin-left:24px;}
+  .ticket .tk-name{font-family:'Archivo Black',sans-serif; font-size:1.3rem; margin:10px 0 6px; margin-left:24px;}
+  .ticket .tk-price{font-family:'JetBrains Mono',monospace; font-size:2.2rem; font-weight:700; color:var(--teal); margin-left:24px;}
+  .ticket .tk-old{font-family:'JetBrains Mono',monospace; text-decoration:line-through; opacity:0.5; margin-left:24px; font-size:0.95rem;}
+  .ticket .tk-tear{
+    position:absolute; bottom:-1px; left:0; right:0; height:14px;
+    background-image: linear-gradient(135deg, var(--paper) 50%, transparent 50%), linear-gradient(45deg, var(--paper) 50%, transparent 50%);
+    background-size: 14px 14px; background-position:0 0, 0 0; background-repeat:repeat-x;
+    transform:translateY(100%);
+  }
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{
+    background:var(--yellow); color:var(--ink); overflow:hidden;
+    border-bottom:3px solid var(--ink); border-top:3px solid var(--ink);
+  }
+  .marquee-track{
+    display:flex; gap:48px; white-space:nowrap; padding:10px 0;
+    animation: scroll 22s linear infinite;
+    font-family:'JetBrains Mono', monospace; font-weight:700; text-transform:uppercase; font-size:13px; letter-spacing:0.05em;
+  }
+  .marquee-track span{display:flex; align-items:center; gap:10px;}
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  @media (prefers-reduced-motion: reduce){ .marquee-track{animation:none;} }
+
+  /* ---------- SECTION HEADS ---------- */
+  section{padding:80px 0;}
+  .sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:40px; flex-wrap:wrap;}
+  .sec-head h2{font-size:clamp(1.8rem,3.4vw,2.6rem);}
+  .sec-head .idx{font-family:'JetBrains Mono',monospace; color:var(--coral); font-weight:700; margin-bottom:8px; display:block; font-size:13px; letter-spacing:0.1em;}
+  .sec-head p{max-width:52ch; opacity:0.7;}
+
+  /* ---------- CATEGORY FILTER ---------- */
+  .filters{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:36px;}
+  .chip{
+    font-family:'JetBrains Mono', monospace; font-size:13px; font-weight:700; text-transform:uppercase;
+    padding:9px 16px; border:2px solid var(--ink); background:transparent; cursor:pointer; border-radius:999px;
+    letter-spacing:0.03em;
+  }
+  .chip.active, .chip:hover{background:var(--ink); color:var(--paper);}
+
+  .search-row{display:flex; gap:12px; margin-bottom:32px; flex-wrap:wrap;}
+  .search-row input{
+    flex:1; min-width:220px; padding:14px 16px; border:2px solid var(--ink); background:var(--paper);
+    font-family:'Work Sans', sans-serif; font-size:15px; border-radius:var(--radius);
+  }
+  .search-row input:focus-visible{outline:3px solid var(--coral); outline-offset:1px;}
+
+  /* ---------- PRODUCT GRID ---------- */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(250px,1fr)); gap:22px;}
+  .card{
+    background:var(--ink); color:var(--paper);
+    border-radius:var(--radius);
+    display:flex; flex-direction:column;
+    overflow:hidden;
+    border:1px solid var(--line-paper);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover{transform:translateY(-6px); box-shadow:0 16px 30px rgba(20,23,31,0.18);}
+  .card-top{
+    aspect-ratio:4/3; display:flex; align-items:center; justify-content:center;
+    font-size:2.6rem; position:relative;
+  }
+  .card-badge{
+    position:absolute; top:10px; left:10px;
+    background:var(--coral); color:var(--ink); font-family:'JetBrains Mono',monospace; font-weight:700;
+    font-size:11px; padding:4px 8px; text-transform:uppercase; border-radius:2px;
+  }
+  .card-body{padding:16px 18px 20px; display:flex; flex-direction:column; gap:6px; flex:1;}
+  .card-cat{font-family:'JetBrains Mono',monospace; font-size:11px; opacity:0.55; text-transform:uppercase; letter-spacing:0.08em;}
+  .card-name{font-weight:600; font-size:1rem; margin-bottom:2px;}
+  .card-price-row{display:flex; align-items:baseline; gap:10px; margin-top:auto;}
+  .card-price{font-family:'JetBrains Mono',monospace; color:var(--yellow); font-weight:700; font-size:1.35rem;}
+  .card-old{font-family:'JetBrains Mono',monospace; text-decoration:line-through; opacity:0.45; font-size:0.85rem;}
+  .card-off{font-family:'JetBrains Mono',monospace; background:var(--teal); color:var(--paper); font-size:11px; padding:2px 7px; border-radius:2px; font-weight:700;}
+  .card-cta{
+    margin-top:12px; display:block; text-align:center; text-decoration:none;
+    background:var(--yellow); color:var(--ink); font-weight:700; text-transform:uppercase; font-size:13px;
+    padding:11px; border-radius:var(--radius); letter-spacing:0.03em;
+  }
+  .card-cta:hover{background:var(--paper);}
+  .empty-msg{opacity:0.6; font-family:'JetBrains Mono',monospace; padding:40px 0;}
+
+  /* ---------- HOW IT WORKS ---------- */
+  .how{background:var(--paper-dim);}
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  .step{background:var(--paper); border:2px solid var(--ink); padding:26px 22px; position:relative;}
+  .step .num{
+    font-family:'Archivo Black',sans-serif; font-size:2.6rem; color:var(--paper);
+    -webkit-text-stroke:2px var(--ink); margin-bottom:14px; display:block;
+  }
+  .step h3{font-size:1.05rem; margin-bottom:10px;}
+  .step p{opacity:0.75; font-size:0.95rem; margin:0;}
+
+  /* ---------- DISCLOSURE ---------- */
+  .disclosure{
+    background:var(--ink); color:var(--paper);
+    padding:40px 0;
+  }
+  .disclosure .box{
+    border:2px dashed var(--yellow); padding:24px 28px; display:flex; gap:18px; align-items:flex-start;
+  }
+  .disclosure .box svg{flex:none; margin-top:2px;}
+  .disclosure p{margin:0; opacity:0.85; font-size:0.95rem; max-width:70ch;}
+  .disclosure strong{color:var(--yellow);}
+
+  /* ---------- SETUP GUIDE ---------- */
+  .setup{}
+  .setup-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px; max-width:760px;}
+  .setup-list li{
+    display:flex; gap:16px; align-items:flex-start;
+    background:var(--paper); border-left:4px solid var(--coral); padding:16px 18px;
+  }
+  .setup-list .tag{font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--coral); font-size:13px; flex:none; width:26px;}
+  .setup-list code{background:var(--paper-dim); padding:2px 6px; border-radius:2px; font-size:0.88em;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink); color:var(--paper); padding:48px 0 28px; border-top:3px solid var(--yellow);}
+  .foot-row{display:flex; justify-content:space-between; flex-wrap:wrap; gap:24px; margin-bottom:28px;}
+  footer .brand{margin-bottom:8px;}
+  footer p{opacity:0.6; font-size:0.85rem; max-width:50ch;}
+  .foot-bottom{border-top:1px solid var(--line-paper); padding-top:20px; font-size:0.8rem; opacity:0.5; font-family:'JetBrains Mono',monospace;}
+
+  @media (max-width:860px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .hero .ticket{margin-top:20px; max-width:320px;}
+    .steps{grid-template-columns:1fr;}
+    nav.links{display:none;}
+    .nav-toggle{display:block;}
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#ofertas">Pular para as ofertas</a>
+
+<header>
+  <div class="nav wrap">
+    <div class="brand"><span class="dot"></span> Achadinhos do André</div>
+    <nav class="links">
+      <a href="#ofertas">Ofertas</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#config">Configurar site</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Abrir menu">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Vitrine de afiliado · Tecnologia · Mercado Livre</span>
+      <h1>Preço bom<br>em <span>tech</span><br>a gente garimpa.</h1>
+      <p class="lede">Modelo pronto de site de afiliado focado em tecnologia: fones, notebooks, celulares, periféricos e acessórios. Filtro por categoria, busca e botão direto pro Mercado Livre — é só trocar pelos seus produtos e links.</p>
+      <div class="hero-cta">
+        <a href="#ofertas" class="btn btn-primary">Ver ofertas de exemplo</a>
+        <a href="#config" class="btn btn-ghost">Como configurar</a>
+      </div>
+    </div>
+    <div class="ticket">
+      <span class="hole"></span>
+      <span class="tk-label">Etiqueta · Exemplo</span>
+      <div class="tk-name">Fone Bluetooth XYZ</div>
+      <div class="tk-old">De R$ 249,90</div>
+      <div class="tk-price">R$ 179<span style="font-size:1.1rem">,90</span></div>
+      <div class="tk-tear"></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>★ Frete grátis em itens selecionados</span>
+    <span>★ Cupom exclusivo do dia</span>
+    <span>★ Preço caiu agora</span>
+    <span>★ Mais vendido da semana</span>
+    <span>★ Frete grátis em itens selecionados</span>
+    <span>★ Cupom exclusivo do dia</span>
+    <span>★ Preço caiu agora</span>
+    <span>★ Mais vendido da semana</span>
+  </div>
+</div>
+
+<section id="ofertas">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="idx">01 — vitrine</span>
+        <h2>Ofertas em destaque</h2>
+        <p>Produtos de exemplo. Troque por itens reais do seu link de afiliado Mercado Livre.</p>
+      </div>
+    </div>
+
+    <div class="search-row">
+      <input type="text" id="searchInput" placeholder="Buscar produto (ex: fone, panela, notebook)...">
+    </div>
+    <div class="filters" id="filterRow"></div>
+    <div class="grid" id="productGrid"></div>
+    <p class="empty-msg" id="emptyMsg" hidden>Nenhum produto encontrado com esse filtro.</p>
+  </div>
+</section>
+
+<section class="how" id="como-funciona">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="idx">02 — mecânica</span>
+        <h2>Como o site gera comissão</h2>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="num">1</span>
+        <h3>Visitante clica na oferta</h3>
+        <p>Cada card leva para o produto no Mercado Livre através do seu link de afiliado exclusivo.</p>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <h3>Ele compra por lá</h3>
+        <p>A compra acontece dentro do próprio Mercado Livre — o site aqui só indica o caminho.</p>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <h3>Você recebe a comissão</h3>
+        <p>O programa de afiliados registra a venda e credita a comissão na sua conta do Mercado Livre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="disclosure">
+  <div class="wrap">
+    <div class="box">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFD23F" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v5" stroke-linecap="round"/><circle cx="12" cy="16" r="0.5" fill="#FFD23F"/></svg>
+      <p><strong>Aviso obrigatório de transparência:</strong> deixe sempre claro para quem visita o site que os links são de afiliado e que você pode ganhar comissão sobre as compras, sem custo adicional para o comprador. Isso é exigência do Código de Defesa do Consumidor e também do próprio programa de afiliados do Mercado Livre.</p>
+    </div>
+  </div>
+</div>
+
+<section class="setup" id="config">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="idx">03 — próximos passos</span>
+        <h2>Deixando o site no ar de verdade</h2>
+        <p>O arquivo é só o ponto de partida. Falta ligar ele nos seus links reais.</p>
+      </div>
+    </div>
+    <ul class="setup-list">
+      <li><span class="tag">01</span><div>Entre no <strong>Portal de Afiliados do Mercado Livre</strong> e gere o link de afiliado de cada produto que quiser divulgar.</div></li>
+      <li><span class="tag">02</span><div>Abra o arquivo <code>index.html</code>, encontre a lista <code>products</code> no início do <code>&lt;script&gt;</code> e troque <code>nome</code>, <code>preco</code>, <code>precoAntigo</code>, <code>categoria</code> e principalmente o campo <code>link</code> pelo seu link de afiliado real.</div></li>
+      <li><span class="tag">03</span><div>Publique o arquivo em um serviço gratuito como GitHub Pages, Vercel ou Netlify para ter um endereço próprio na internet.</div></li>
+      <li><span class="tag">04</span><div>Atualize as ofertas com frequência — produtos e preços de exemplo aqui não são reais e precisam ser substituídos antes de divulgar o site.</div></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div>
+        <div class="brand"><span class="dot"></span> Achadinhos do André</div>
+        <p>Modelo de site de afiliado. Substitua nome, cores e produtos pelos seus antes de publicar.</p>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 — este é um template de exemplo, não uma loja real.</div>
+  </div>
+</footer>
+
+<script>
+  // ---- DADOS DE EXEMPLO (nicho: tecnologia) — troque tudo aqui pelos seus produtos e links reais ----
+  const products = [
+    { nome:"Fone Bluetooth TWS Pro", categoria:"Áudio", preco:179.90, precoAntigo:249.90, icone:"🎧", link:"https://mercadolivre.com/sec/SEU-LINK-AQUI-1" },
+    { nome:"Notebook 8GB RAM 256GB SSD", categoria:"Notebooks", preco:2199.00, precoAntigo:2599.00, icone:"💻", link:"https://mercadolivre.com/sec/SEU-LINK-AQUI-2" },
+    { nome:"Smartphone 128GB 5G", categoria:"Celulares", preco:1349.00, precoAntigo:1699.00, icone:"📱", link:"https://mercadolivre.com/sec/SEU-LINK-AQUI-3" },
+    { nome:"Smartwatch Fit com GPS", categoria:"Wearables", preco:189.00, precoAntigo:259.00, icone:"⌚", link:"https://mercadolivre.com/sec/SEU-LINK-AQUI-4" },
+    { nome:"Caixa de Som Bluetooth 20W", categoria:"Áudio", preco:129.90, precoAntigo:179.90, icone:"🔊", link:"https://mercadolivre.com/sec/SEU-LINK-AQUI-5" },
+    { nome:"Mouse Gamer 12000 DPI", categoria:"Periféricos", preco:79.90, precoAntigo:119.90, icone:"🖱️", link:"https://mercadolivre.com/sec/SEU-LINK-AQUI-6" },
+    { nome:"Teclado Mecânico RGB", categoria:"Periféricos", preco:189.00, precoAntigo:249.00, icone:"⌨️", link:"https://mercadolivre.com/sec/SEU-LINK-AQUI-7" },
+    { nome:"SSD Externo 1TB USB-C", categoria:"Armazenamento", preco:349.00, precoAntigo:429.00, icone:"💾", link:"https://mercadolivre.com/sec/SEU-LINK-AQUI-8" },
+    { nome:"Carregador Turbo 65W", categoria:"Acessórios", preco:69.90, precoAntigo:99.90, icone:"🔌", link:"https://mercadolivre.com/sec/SEU-LINK-AQUI-9" },
+    { nome:"Webcam Full HD 1080p", categoria:"Periféricos", preco:159.00, precoAntigo:219.00, icone:"📷", link:"https://mercadolivre.com/sec/SEU-LINK-AQUI-10" },
+    { nome:"Hub USB-C 7 em 1", categoria:"Acessórios", preco:99.90, precoAntigo:139.90, icone:"🔗", link:"https://mercadolivre.com/sec/SEU-LINK-AQUI-11" },
+    { nome:"Monitor 24'' Full HD", categoria:"Monitores", preco:749.00, precoAntigo:899.00, icone:"🖥️", link:"https://mercadolivre.com/sec/SEU-LINK-AQUI-12" },
+  ];
+
+  const grid = document.getElementById('productGrid');
+  const filterRow = document.getElementById('filterRow');
+  const searchInput = document.getElementById('searchInput');
+  const emptyMsg = document.getElementById('emptyMsg');
+
+  const categorias = ["Todos", ...new Set(products.map(p => p.categoria))];
+  let activeCat = "Todos";
+
+  function fmt(v){ return v.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+
+  function renderFilters(){
+    filterRow.innerHTML = categorias.map(c =>
+      `<button class="chip${c===activeCat?' active':''}" data-cat="${c}">${c}</button>`
+    ).join('');
+    filterRow.querySelectorAll('.chip').forEach(btn=>{
+      btn.addEventListener('click', ()=>{ activeCat = btn.dataset.cat; renderFilters(); renderGrid(); });
+    });
+  }
+
+  function renderGrid(){
+    const term = searchInput.value.trim().toLowerCase();
+    const filtered = products.filter(p=>{
+      const matchCat = activeCat==="Todos" || p.categoria===activeCat;
+      const matchTerm = p.nome.toLowerCase().includes(term);
+      return matchCat && matchTerm;
+    });
+
+    emptyMsg.hidden = filtered.length !== 0;
+
+    grid.innerHTML = filtered.map(p=>{
+      const off = Math.round((1 - p.preco/p.precoAntigo)*100);
+      return `
+      <div class="card">
+        <div class="card-top">
+          <span class="card-badge">-${off}%</span>
+          ${p.icone}
+        </div>
+        <div class="card-body">
+          <span class="card-cat">${p.categoria}</span>
+          <span class="card-name">${p.nome}</span>
+          <div class="card-price-row">
+            <span class="card-price">R$ ${fmt(p.preco)}</span>
+            <span class="card-old">R$ ${fmt(p.precoAntigo)}</span>
+          </div>
+          <a class="card-cta" href="${p.link}" target="_blank" rel="noopener sponsored nofollow">Ver no Mercado Livre</a>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  searchInput.addEventListener('input', renderGrid);
+  renderFilters();
+  renderGrid();
+</script>
+</body>
+</html>
